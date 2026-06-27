@@ -1,0 +1,27 @@
+{
+  "store": {
+    "user1": [
+      {
+        "role": "user",
+        "additional_kwargs": {},
+        "blocks": [
+          {
+            "block_type": "text",
+            "text": "\u6211\u53eb\u5f20\u4e09"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "additional_kwargs": {},
+        "blocks": [
+          {
+            "block_type": "text",
+            "text": "\u4f60\u597d\u5f20\u4e09"
+          }
+        ]
+      }
+    ]
+  },
+  "class_name": "SimpleChatStore"
+}
