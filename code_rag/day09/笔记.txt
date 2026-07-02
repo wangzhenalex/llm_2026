@@ -1,0 +1,114 @@
+
+llamaindex 节点
+textnode    imagenode    index节点
+
+
+
+{
+  "id_": "9a6faa3e-663d-43b3-8cee-a8a3d8593f59",
+  "embedding": null,
+  "metadata": {
+    "file_path": "..\\data_file\\test.md",
+    "file_name": "test.md",
+    "file_type": "text/markdown",
+    "file_size": 4933,
+    "creation_date": "2026-06-12",
+    "last_modified_date": "2026-06-03",
+    "col_schema": ""
+  },
+  "excluded_embed_metadata_keys": [
+    "file_name",
+    "file_type",
+    "file_size",
+    "creation_date",
+    "last_modified_date",
+    "last_accessed_date"
+  ],
+  "excluded_llm_metadata_keys": [
+    "file_name",
+    "file_type",
+    "file_size",
+    "creation_date",
+    "last_modified_date",
+    "last_accessed_date"
+  ],
+  "relationships": {
+    "1": {
+      "node_id": "5ac1863f-2689-4d41-a1fb-5548100e199e",
+      "node_type": "4",
+      "metadata": {
+        "file_path": "..\\data_file\\test.md",
+        "file_name": "test.md",
+        "file_type": "text/markdown",
+        "file_size": 4933,
+        "creation_date": "2026-06-12",
+        "last_modified_date": "2026-06-03"
+      },
+      "hash": "e6be58540cd8b9a0a46c3acd17cc0978b64ed3401c65fc0c1a2199cbdbf9d02a",
+      "class_name": "RelatedNodeInfo"
+    },
+    "2": {
+      "node_id": "dabdebf6-fb3d-47a2-81d4-a397da4aade4",
+      "node_type": "1",
+      "metadata": {
+        "file_path": "..\\data_file\\test.md",
+        "file_name": "test.md",
+        "file_type": "text/markdown",
+        "file_size": 4933,
+        "creation_date": "2026-06-12",
+        "last_modified_date": "2026-06-03"
+      },
+      "hash": "981c1ff222f7e20c1eb7a64ffe19f2653e9f0c8b895f3b22c0dbacc9c7c43d71",
+      "class_name": "RelatedNodeInfo"
+    },
+    "3": {
+      "node_id": "ad2966e0-7a27-4b0f-90fa-e39f8b61b67b",
+      "node_type": "1",
+      "metadata": {
+        "table_df": "{' 姓名 ': {0: ' 张三 ', 1: ' 李四 ', 2: ' 王五 '}, ' 年龄     ': {0: ' 18     ', 1: ' **25** ', 2: ' *43*   '}, ' 工作岗位   ': {0: ' 前端开发   ', 1: ' AI开发   ', 2: ' java开发 '}, 'Unnamed: 3': {0: nan, 1: nan, 2: nan}}",
+        "table_summary": "张三18岁，前端开发；李四25岁，AI开发；王五43岁，java开发。,\nwith the following columns:\n",
+        "file_path": "..\\data_file\\test.md",
+        "file_name": "test.md",
+        "file_type": "text/markdown",
+        "file_size": 4933,
+        "creation_date": "2026-06-12",
+        "last_modified_date": "2026-06-03"
+      },
+      "hash": "b055e93d8240008d7ee2cedc09c0eb38b01e5e6e6a80ed58eb460857a2fbd9e6",
+      "class_name": "RelatedNodeInfo"
+    }
+  },
+  "metadata_template": "{key}: {value}",
+  "metadata_separator": "\n",
+  "text": "张三18岁，前端开发；李四25岁，AI开发；王五43岁，java开发。,\nwith the following columns:\n",
+  "mimetype": "text/plain",
+  "start_char_idx": 11,
+  "end_char_idx": 140,
+  "text_template": "{metadata_str}\n\n{content}",
+  "index_id": "ad2966e0-7a27-4b0f-90fa-e39f8b61b67b",
+  "obj": null,
+  "class_name": "IndexNode"
+}
+
+
+
+
+
+llamaindex   做rag   步骤是那几个
+
+
+
+
+
+语义查询
+
+总结性的
+
+
+
+
+
+
+
+
+
