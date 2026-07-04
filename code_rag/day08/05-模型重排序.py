@@ -28,7 +28,7 @@ retriever = index.as_retriever(similarity_top_k=15)  # 先多召回15条
 # 重排序模型
 reranker = FlagEmbeddingReranker(
     # 排序模型   
-    model=r'D:\LLM\Local_model\BAAI\bge-reranker-large',
+    model=r'/Users/zhenwang/Documents/LLM_2026/Local_model/BAAI/bge-reranker-large',
     top_n=5
 )
 

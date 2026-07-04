@@ -48,7 +48,7 @@ print("\n==== 检索节点分数 ====")
 for node in nodes:
     print(f"Score: {node.score:.3f} | Text: {node.text[:100]}...")
 
-
+print("\n==== 节点后处理器处理后的 ====")
 res = similarity_processor.postprocess_nodes(nodes)
 print(res)
 

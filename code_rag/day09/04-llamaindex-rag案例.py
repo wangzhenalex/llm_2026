@@ -27,11 +27,11 @@ from llama_index.vector_stores.chroma import ChromaVectorStore
 
 
 MD_PATH = Path(
-    r"D:\python_project\vip_LLM\RAG\RAG-04\day09\output1\2020-03-17__厦门灿坤实业股份有限公司__200512__闽灿坤__2019年__年度报告.pdf\auto\2020-03-17__厦门灿坤实业股份有限公司__200512__闽灿坤__2019年__年度报告.pdf.md"
+    "output1/2020-03-17__厦门灿坤实业股份有限公司__200512__闽灿坤__2019年__年度报告.pdf/auto/2020-03-17__厦门灿坤实业股份有限公司__200512__闽灿坤__2019年__年度报告.pdf.md"
 )
 INDEX_ID = "tsannkuen_2019_auto_merging"
 PERSIST_DIR = Path("./storage_auto_merging")
-RERANK_MODEL_PATH = r"D:\LLM\Local_model\BAAI\bge-reranker-large"
+RERANK_MODEL_PATH = r"/Users/zhenwang/Documents/LLM_2026/Local_model/BAAI/bge-reranker-large"
 SIMILARITY_TOP_K = 8
 RERANK_TOP_N = 4
 AUTO_MERGE_RATIO = 0.5
@@ -40,6 +40,7 @@ AUTO_MERGE_RATIO = 0.5
 def index_persisted():
     return (PERSIST_DIR / "index_store.json").exists()
 
+# 创建向量存储
 def build_vector_store():
     chroma_client = chromadb.PersistentClient(path="./merging_chroma")
     chroma_collection = chroma_client.get_or_create_collection(
@@ -47,6 +48,7 @@ def build_vector_store():
     )
     return ChromaVectorStore(chroma_collection=chroma_collection)
 
+# 创建存储上下文
 def build_storage_context():
     return StorageContext.from_defaults(
         docstore=MongoDocumentStore.from_uri(

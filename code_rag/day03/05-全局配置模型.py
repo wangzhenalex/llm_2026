@@ -11,7 +11,7 @@ Settings.llm = Ollama(
 )
 
 Settings.embed_model = HuggingFaceEmbedding(
-    model_name=r"D:\LLM\Local_model\BAAI\bge-m3",
+    model_name=r"/Users/zhenwang/Documents/LLM_2026/Local_model/BAAI/bge-m3",
 )
 
 

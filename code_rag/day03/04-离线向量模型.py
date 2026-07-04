@@ -9,7 +9,7 @@ from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 
 # 下载pytorch   121   cu118
 emb = HuggingFaceEmbedding(
-    model_name=r'D:\LLM\Local_model\BAAI\bge-m3',
+    model_name=r'/Users/zhenwang/Documents/LLM_2026/Local_model/BAAI/bge-m3',
     # 独立显卡 把 cpu  换成gpu 跑
     device='cuda'
 )

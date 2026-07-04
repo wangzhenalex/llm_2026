@@ -2,7 +2,7 @@ import os
 import re
 from pathlib import Path
 
-LOCAL_MODEL_DIR = r"D:\LLM\Local_model\PDF-Extract-Kit-1.0"
+LOCAL_MODEL_DIR = r"/Users/zhenwang/Documents/LLM_2026/Local_model/PDF-Extract-Kit-1.0"
 LOCAL_MINERU_CONFIG = os.path.join(os.path.dirname(__file__), "mineru.json")
 
 
@@ -70,13 +70,14 @@ def fix_output_markdown_headings(output_dir):
 if __name__ == '__main__':
 
     # ===== 核心解析 =====
-    # do_parse(
-    #     pdf_file_names=pdf_file_names,
-    #     pdf_bytes_list=pdf_bytes_list,
-    #     p_lang_list=p_lang_list,
-    #     output_dir=output_dir,
-    #     img_writer=img_writer,
-    #     parse_method="auto"
-    # )
+    do_parse(
+        pdf_file_names=pdf_file_names,
+        pdf_bytes_list=pdf_bytes_list,
+        p_lang_list=p_lang_list,
+        output_dir=output_dir,
+        img_writer=img_writer,
+        formula_enable=False,  # 关闭公式识别，规避transformers依赖链
+        parse_method="auto"
+    )
 
     fix_output_markdown_headings(output_dir)
