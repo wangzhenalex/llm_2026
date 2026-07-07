@@ -16,5 +16,5 @@ llm = DashScope(
 
 embed_model = HuggingFaceEmbedding(
     model_name=r"/Users/zhenwang/Documents/LLM_2026/Local_model/BAAI/bge-m3",
-    device="cuda"
+    device="cpu"
 )

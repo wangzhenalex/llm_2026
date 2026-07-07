@@ -42,11 +42,10 @@ else:
         cache=kvstore
     )
 
-# 摄取器 + 缓存
+# 摄取器 + 缓存（仅用于分块，提取器单独传给 PropertyGraphIndex）
 pipeline = IngestionPipeline(
     transformations=[
         SentenceSplitter(chunk_size=512, chunk_overlap=50),
-        DynamicLLMPathExtractor(llm=llm)
     ],
     cache=cache  # 本地缓存，避免重复调用 LLM
 )
@@ -55,14 +54,15 @@ pipeline = IngestionPipeline(
 # 使用摄取器生成节点（自动处理缓存/增量）
 nodes = pipeline.run(documents=documents, show_progress=True)
 
-print(nodes)
+print(f"共处理 {len(nodes)} 个节点")
 
-# 构建 PropertyGraphIndex 并写入 Neo4j
+# 构建 PropertyGraphIndex 并写入 Neo4j（动态提取交由 kg_extractors 处理）
 index = PropertyGraphIndex(
     nodes=nodes,
     property_graph_store=graph_store,
     llm=llm,
-    embed_model=embed_model
+    embed_model=embed_model,
+    kg_extractors=[DynamicLLMPathExtractor(llm=llm)],
 )
 kvstore.persist(path)
 

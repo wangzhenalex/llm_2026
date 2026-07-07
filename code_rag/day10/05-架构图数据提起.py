@@ -132,53 +132,53 @@ index = PropertyGraphIndex(
 )
 
 print("图谱构建完成")
-
-
-# 聊天记录存储
-CHAT_STORE_PATH = "./cache/chat_store.json"
-
-if Path(CHAT_STORE_PATH).exists():
-    chat_store = SimpleChatStore.from_persist_path(CHAT_STORE_PATH)
-    print("聊天记录恢复成功")
-else:
-    chat_store = SimpleChatStore()
-    print("创建新的聊天记录")
-
-# 聊天记忆
-memory = ChatMemoryBuffer.from_defaults(
-    token_limit=8000,
-    chat_store=chat_store,
-    chat_store_key="user_001"
-)
-
-
-# 聊天引擎
-chat_engine = index.as_chat_engine(
-    memory=memory,
-    similarity_top_k=5,
-    verbose=True,
-)
-
-
-# 多轮聊天
-while True:
-    query = input("\n用户：")
-    if query == "exit":
-        break
-    response = chat_engine.chat(query)
-    print("\nAI：")
-    print(response)
-
-    # 持久化聊天记录
-    chat_store.persist(persist_path=CHAT_STORE_PATH)
-
-# 查看历史记录
-history = memory.get()
-print("\n======聊天历史======")
-
-for msg in history:
-    print(msg.role)
-    print(msg.content)
-    print()
-
-
+#
+#
+# # 聊天记录存储
+# CHAT_STORE_PATH = "./cache/chat_store.json"
+#
+# if Path(CHAT_STORE_PATH).exists():
+#     chat_store = SimpleChatStore.from_persist_path(CHAT_STORE_PATH)
+#     print("聊天记录恢复成功")
+# else:
+#     chat_store = SimpleChatStore()
+#     print("创建新的聊天记录")
+#
+# # 聊天记忆
+# memory = ChatMemoryBuffer.from_defaults(
+#     token_limit=8000,
+#     chat_store=chat_store,
+#     chat_store_key="user_001"
+# )
+#
+#
+# # 聊天引擎
+# chat_engine = index.as_chat_engine(
+#     memory=memory,
+#     similarity_top_k=5,
+#     verbose=True,
+# )
+#
+#
+# # 多轮聊天
+# while True:
+#     query = input("\n用户：")
+#     if query == "exit":
+#         break
+#     response = chat_engine.chat(query)
+#     print("\nAI：")
+#     print(response)
+#
+#     # 持久化聊天记录
+#     chat_store.persist(persist_path=CHAT_STORE_PATH)
+#
+# # 查看历史记录
+# history = memory.get()
+# print("\n======聊天历史======")
+#
+# for msg in history:
+#     print(msg.role)
+#     print(msg.content)
+#     print()
+#
+#
